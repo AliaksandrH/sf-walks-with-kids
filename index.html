@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SF Walks with Kids</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="map"></div>
+
+    <div id="weather-card" class="card">
+        <div class="weather-loading">Loading weather…</div>
+    </div>
+
+    <div id="planner" class="card planner">
+        <div class="planner-input">
+            <input type="text" id="planner-query" placeholder="Try: '3 mile stroller walk with playground'" />
+            <button id="planner-go">Find</button>
+            <button id="planner-clear" class="secondary" title="Clear results">Clear</button>
+        </div>
+        <div class="planner-chips">
+            <button class="chip" data-q="short walk with playground">Short + playground</button>
+            <button class="chip" data-q="3 mile walk with playground">3 mi + playground</button>
+            <button class="chip" data-q="5 mile walk with playground">5 mi + playground</button>
+            <button class="chip" data-q="walk with park">Park nearby</button>
+            <button class="chip" data-q="2 mile scenic walk no playground">Scenic 2 mi</button>
+            <button class="chip" data-q="5 mile urban hike no playground">Urban hike 5 mi</button>
+            <button class="chip" data-q="flat walk with playground">Flat + playground</button>
+            <button class="chip" data-q="stroller walk with playground">Stroller + playground</button>
+            <button class="chip" data-q="flat stroller walk with playground">Stroller + flat</button>
+        </div>
+        <div id="planner-results" class="planner-results"></div>
+    </div>
+
+    <div id="legend" class="card legend">
+        <div class="legend-row"><span class="swatch park"></span>Park / garden</div>
+        <div class="legend-row"><span class="swatch playground"></span>Playground</div>
+        <div class="legend-row"><span class="swatch viewpoint"></span>Viewpoint / peak</div>
+        <div class="legend-row"><span class="swatch shop"></span>Shop / cafe</div>
+        <div class="legend-row"><span class="swatch stairs"></span>Stairs (no stroller)</div>
+        <div class="legend-row"><span class="swatch unpaved"></span>Unpaved / rough</div>
+        <div class="legend-row"><span class="swatch nosidewalk"></span>No sidewalk</div>
+        <div class="legend-divider"></div>
+        <div class="legend-row"><span class="swatch slope-flat"></span>Flat (&lt;3%)</div>
+        <div class="legend-row"><span class="swatch slope-gentle"></span>Gentle (3-6%)</div>
+        <div class="legend-row"><span class="swatch slope-mod"></span>Moderate (6-10%)</div>
+        <div class="legend-row"><span class="swatch slope-steep"></span>Steep (10-15%)</div>
+        <div class="legend-row"><span class="swatch slope-vsteep"></span>Very steep (15%+)</div>
+        <div class="legend-divider"></div>
+        <label class="layer-toggle">
+            <input type="checkbox" id="streets-toggle" checked> Show stroller hazards
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" id="slopes-toggle" checked> Show street slopes
+        </label>
+        <label class="layer-toggle">
+            <input type="checkbox" id="shops-toggle"> Show shops + cafes
+        </label>
+    </div>
+
+    <div id="controls" class="card controls">
+        <div class="ctrl-row">
+            <span class="ctrl-label">🏠 Home</span>
+            <span class="ctrl-hint">drag pin to move</span>
+        </div>
+        <div class="ctrl-row">
+            <input type="range" id="radius-slider" min="5" max="30" step="1" value="15">
+            <span class="ctrl-value"><span id="radius-min">15</span> min walk</span>
+        </div>
+        <div class="ctrl-row ctrl-stats">
+            <span><b id="playground-count">—</b> playgrounds in range</span>
+        </div>
+    </div>
+
+    <div id="details" class="card details hidden">
+        <button class="close" onclick="closeDetails()">&times;</button>
+        <h3 id="details-title"></h3>
+        <div id="details-body"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
